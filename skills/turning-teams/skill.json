@@ -1,13 +1,14 @@
 {
   "author": "jake",
   "created": "2026-09-07",
-  "description": "Coordinates multi-agent coding teams in tmux using Turning t() and p() schedules, isolated git worktrees for parallel writers, persistent agent sessions, and a shared message board.",
+  "description": "Coordinates multi-agent coding teams in tmux using Turning t(), p(), @label references, and case() schedules, isolated git worktrees for parallel writers, persistent agent sessions, and a shared message board.",
   "homepage": "https://www.turning.work/skill",
   "keywords": [
     "agent-orchestration",
     "agent-skills",
     "claude-code",
     "codex",
+    "conditional-workflows",
     "git-worktree",
     "multi-agent",
     "parallel-agents",
@@ -19,6 +20,6 @@
   "schema_version": 1,
   "status": "active",
   "target_policy": "all",
-  "updated": "2026-10-25",
-  "version": "0.4.1"
+  "updated": "2026-12-02",
+  "version": "0.6.0"
 }

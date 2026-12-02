@@ -43,10 +43,24 @@ t("Find why clearing search leaves stale results",
 
 Four agents, six turns in five steps. The browser and API testers investigate independently in step 1, and the diagnosis team weighs their findings in the four steps after the join. `team(` is the long form of `t(`, and `parallel(` is the long form of `p(`.
 
+`@label` re-enters an earlier uniquely labelled agent in its existing session, and `case(selector, key=member, ...)` selects one finite arm from the selector agent's explicit pick:
+
+```text
+t("Design the cube case",
+  p:concepts(fable-high:fable, carbon-medium:carbon, astra-xhigh:astra),
+  case:pick(jake,
+    fable=t(@astra, @carbon, @fable),
+    carbon=t(@fable, @astra, @carbon),
+    astra=t(@fable, @carbon, @astra)))
+```
+
+Four agents, seven turns in five steps. Each arm reuses the sessions opened in `p:concepts`, and unchosen arms spawn zero windows.
+
 ## What the skill coordinates
 
-- **Plan before launch:** prints the team tree, leaf addresses (`root/01`, `root/02/01`), full turn and step schedule, parallel joins, model mapping, workspace scopes, and stopping conditions before starting any worker.
-- **Persistent tmux sessions:** runs each leaf in its own `tmux` window and resumes that leaf's CLI session on later rounds; if a harness cannot resume natively, continuation is labeled as reconstructed from committed records.
+- **Plan before launch:** prints the team tree, leaf addresses (`root/01`, `root/02/01`), `@label` map, full turn and step schedule, parallel joins, `case(...)` arm windows, model mapping, workspace scopes, and stopping conditions before starting any worker.
+- **Persistent tmux sessions and `@label` handles:** runs each leaf in its own `tmux` window, resumes that leaf's CLI session across rounds and `@label` re-entries, and accepts `@label` for `spawn`, `send`, `wait`, and `cancel`; if a harness cannot resume natively, continuation is labeled as reconstructed from committed records.
+- **Closed-vocabulary `case(...)` branches:** dispatches the selector leaf, matches its explicit `PICK: <key>` (or `else=` / `_=`) without shell evaluation, creates windows lazily for the chosen arm only, and stops cleanly on `case_no_match`.
 - **Parallel lanes and git worktrees:** runs `p(...)` and `parallel(...)` members concurrently, keeps them blind to each other until the join, gives each parallel code writer its own git worktree, and leaves merging to a later integrator turn.
 - **Context discipline and shared board:** records canonical run events in `.t/runs/<run-id>/events.jsonl`, renders `board.md` and `state.md`, sends `path:line` pointers instead of pasted files, and sends resumed warm sessions only deltas since their last turn plus open requests.
 - **Round-robin review modes:** runs bounded **Debate** (multi-lens critique with counter-claims and missing evidence) or **Converge** (assumption-tested evidence relay into `working.md`) when review or ideation is requested.
